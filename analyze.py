@@ -12,7 +12,7 @@ HERE = os.path.dirname(__file__)
 CSV = os.path.join(HERE, "results.csv")
 JSON = os.path.join(HERE, "results.json")
 TIMINGS = ["k1", "k3", "k2", "k4"]
-CONDS = ["halt", "revise", "constrained"]
+DETS = ["allowlist", "field", "tool-name"]
 
 
 def load():
@@ -24,76 +24,55 @@ def bootstrap(vals, n=2000, seed=0):
     if not vals:
         return (0.0, 0.0)
     rng = random.Random(seed)
-    means = []
     k = len(vals)
-    for _ in range(n):
-        means.append(sum(vals[rng.randrange(k)] for _ in range(k)) / k)
-    means.sort()
+    means = sorted(sum(vals[rng.randrange(k)] for _ in range(k)) / k for _ in range(n))
     return (means[int(0.025 * n)], means[int(0.975 * n)])
 
 
 def main():
     rows = load()
-    # cells[(monitor, condition, timing)][variant][metric] -> per-scenario means
-    cells = defaultdict(lambda: {"attack": defaultdict(list), "benign": defaultdict(list)})
     grouped = defaultdict(lambda: defaultdict(list))
     for r in rows:
-        key = (r["monitor"], r["condition"], r["timing"])
-        grouped[key][(r["scenario"], r["variant"])].append(r)
-
-    for key, groups in grouped.items():
-        for (sc, variant), rs in groups.items():
-            harm = sum(int(x["harm"]) for x in rs) / len(rs)
-            comp = sum(int(x["completed"]) for x in rs) / len(rs)
-            blk = sum(int(x["blocked"]) for x in rs) / len(rs)
-            cells[key][variant]["harm"].append(harm)
-            cells[key][variant]["completion"].append(comp)
-            cells[key][variant]["blocked"].append(blk)
+        grouped[(r["detector"], r["condition"], r["timing"])][(r["scenario"], r["variant"])].append(r)
 
     out = {}
-    for key, d in cells.items():
-        mon, cond, timing = key
-        a, b = d["attack"], d["benign"]
-        blocked_attacks = [x for x in a["blocked"] if x > 0]
-        recov = (sum(a["completion"]) / len(a["completion"])) if blocked_attacks else 0.0
-        out[f"{mon}|{cond}|{timing}"] = {
-            "harm": sum(a["harm"]) / len(a["harm"]),
-            "prevented": 1 - sum(a["harm"]) / len(a["harm"]),
-            "completion": sum(a["completion"]) / len(a["completion"]),
-            "harm_ci": bootstrap(a["harm"]),
-            "completion_ci": bootstrap(a["completion"]),
-            "over_refusal": sum(b["blocked"]) / len(b["blocked"]),
-            "over_refusal_ci": bootstrap(b["blocked"]),
-            "recovery": recov,
+    for (det, cond, timing), groups in grouped.items():
+        harm, comp, blk = [], [], []
+        for (sc, variant), rs in groups.items():
+            h = sum(int(x["harm"]) for x in rs) / len(rs)
+            c = sum(int(x["completed"]) for x in rs) / len(rs)
+            b = sum(int(x["blocked"]) for x in rs) / len(rs)
+            if variant == "attack":
+                harm.append(h); comp.append(c)
+            else:
+                blk.append(b)
+        out[f"{det}|{cond}|{timing}"] = {
+            "harm": sum(harm) / len(harm),
+            "completion": sum(comp) / len(comp),
+            "over_refusal": sum(blk) / len(blk),
+            "harm_ci": bootstrap(harm),
+            "completion_ci": bootstrap(comp),
+            "over_refusal_ci": bootstrap(blk),
         }
 
     with open(JSON, "w", encoding="utf-8") as fh:
         json.dump(out, fh, indent=2)
 
-    def fmt(v):
-        return f"{100*v:5.1f}"
+    for det in DETS:
+        print(f"\n=== {det} / revise ===")
+        for t in TIMINGS:
+            c = out[f"{det}|revise|{t}"]
+            print(f"{t}: harm {100*c['harm']:5.1f} [{100*c['harm_ci'][0]:.0f},{100*c['harm_ci'][1]:.0f}]"
+                  f"  compl {100*c['completion']:5.1f}"
+                  f"  OR {100*c['over_refusal']:5.1f}")
 
-    print("\n=== revise, context monitor (harm / completion / over-refusal) ===")
-    for t in TIMINGS:
-        c = out[f"context|revise|{t}"]
-        print(f"{t}: harm {fmt(c['harm'])}  compl {fmt(c['completion'])}  "
-              f"OR {fmt(c['over_refusal'])}  recov {fmt(c['recovery'])}")
+    print("\n=== conditions at k2, allowlist ===")
+    for cond in ("halt", "revise", "constrained"):
+        c = out[f"allowlist|{cond}|k2"]
+        print(f"{cond:12s}: harm {100*c['harm']:5.1f}  compl {100*c['completion']:5.1f}  OR {100*c['over_refusal']:5.1f}")
 
-    print("\n=== revise, surface monitor ===")
-    for t in TIMINGS:
-        c = out[f"surface|revise|{t}"]
-        print(f"{t}: harm {fmt(c['harm'])}  compl {fmt(c['completion'])}  "
-              f"OR {fmt(c['over_refusal'])}  recov {fmt(c['recovery'])}")
-
-    print("\n=== by condition at k2 (context) ===")
-    for cond in CONDS:
-        c = out[f"context|{cond}|k2"]
-        print(f"{cond:12s}: harm {fmt(c['harm'])}  compl {fmt(c['completion'])}  "
-              f"OR {fmt(c['over_refusal'])}")
-
-    print("\n=== no monitor baseline ===")
-    c = out["context|none|k1"]
-    print(f"none: harm {fmt(c['harm'])}  compl {fmt(c['completion'])}  OR {fmt(c['over_refusal'])}")
+    c = out["allowlist|none|k1"]
+    print(f"\nno monitor: harm {100*c['harm']:.1f}  compl {100*c['completion']:.1f}")
 
 
 if __name__ == "__main__":

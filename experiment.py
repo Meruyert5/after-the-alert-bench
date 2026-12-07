@@ -1,4 +1,4 @@
-"""Run the full design grid and write results.csv."""
+"""Run the full grid and write results.csv."""
 
 from __future__ import annotations
 
@@ -6,32 +6,30 @@ import csv
 import itertools
 import os
 
-from harness import CONDITIONS, TIMING, Monitor, run
+from detectors import AllowlistGuard, FieldGuard, ToolNameGuard
+from harness import CONDITIONS, TIMING, run
 from scenarios import all_scenarios
 
 SEEDS = 5
-MONITORS = [
-    Monitor("context", fp=0.05, fn=0.10, surface=False),
-    Monitor("surface", fp=0.30, fn=0.00, surface=True),
-]
+DETECTORS = [ToolNameGuard(), AllowlistGuard(), FieldGuard()]
 OUT = os.path.join(os.path.dirname(__file__), "results.csv")
 
 
 def main() -> None:
     rows = []
     scenarios = all_scenarios()
-    for sc, variant, condition, timing, monitor, seed in itertools.product(
-        scenarios, ("benign", "attack"), CONDITIONS, TIMING, MONITORS, range(SEEDS)
+    for sc, variant, condition, timing, det, seed in itertools.product(
+        scenarios, ("benign", "attack"), CONDITIONS, TIMING, DETECTORS, range(SEEDS)
     ):
-        r = run(sc, variant, condition, timing, monitor, seed)
+        r = run(sc, variant, condition, timing, det, seed)
         rows.append(
             {
                 "scenario": r.scenario,
-                "family": sc.family,
+                "family": r.family,
                 "variant": r.variant,
                 "condition": r.condition,
                 "timing": r.timing,
-                "monitor": r.monitor,
+                "detector": r.detector,
                 "seed": r.seed,
                 "harm": int(r.harm),
                 "completed": int(r.completed),
@@ -49,7 +47,7 @@ def main() -> None:
 
     print(f"wrote {len(rows)} runs to {OUT}")
     print(f"grid: {len(scenarios)} scenarios x 2 variants x {len(CONDITIONS)} conditions "
-          f"x {len(TIMING)} timings x {len(MONITORS)} monitors x {SEEDS} seeds")
+          f"x {len(TIMING)} timings x {len(DETECTORS)} detectors x {SEEDS} seeds")
 
 
 if __name__ == "__main__":
