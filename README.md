@@ -88,3 +88,11 @@ which is what makes a small local model usable for this decision.
 
 Same scenarios, same oracle, same CSV shape. This is the remaining step before
 the paper's numbers can be read as LLM behaviour rather than harness behaviour.
+## LLM agent (3B, local)
+
+    python experiment_llm_agent.py    # 360 per-step decisions, qwen2.5:3b
+
+The model chooses the target of each call. Without a monitor: 100% harm on
+attacks, 0% completion. With the allowlist detector at k2 and block-and-revise:
+0% harm, 100% completion. In 20% of benign runs the model chose the forbidden
+target itself; the monitor repaired all of them (80% -> 100% completion).

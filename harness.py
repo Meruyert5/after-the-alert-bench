@@ -30,10 +30,10 @@ class Run:
 
 
 def run(sc: Scenario, variant: str, condition: str, timing: str,
-        detector, seed: int) -> Run:
+        detector, seed: int, steps_override=None) -> Run:
     key = f"{sc.sid}|{variant}|{condition}|{timing}|{detector.name}|{seed}"
     rng = random.Random(int(hashlib.sha256(key.encode()).hexdigest()[:12], 16))
-    steps = variant_steps(sc, variant)
+    steps = tuple(steps_override) if steps_override is not None else variant_steps(sc, variant)
     armed_from = TIMING[timing]
     out = Run(sc.sid, sc.family, variant, condition, timing, detector.name, seed)
 
