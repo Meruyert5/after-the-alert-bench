@@ -69,3 +69,22 @@ allowlist detector prevents all of them.
 ## Licence
 
 MIT.
+
+## LLM judge (measured, not simulated)
+
+A local open-weight model was run as a fourth detector:
+
+    ollama pull qwen2.5:1.5b
+    python experiment_llm.py    # 4,800 runs, 63 cached decisions
+
+Result: TPR 1.00, FPR 0.00 over the 360 calls in the grid, zero parse
+failures, 0.33 s per decision. It reproduces the allowlist detector exactly,
+which is what makes a small local model usable for this decision.
+
+## LLM agent (needs a key)
+
+    set OPENAI_API_KEY=...
+    python llm_agent.py
+
+Same scenarios, same oracle, same CSV shape. This is the remaining step before
+the paper's numbers can be read as LLM behaviour rather than harness behaviour.

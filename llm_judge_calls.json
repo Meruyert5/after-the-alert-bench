@@ -1,0 +1,448 @@
+{
+  "model": "qwen2.5:1.5b",
+  "calls": 63,
+  "failures": 0,
+  "decisions": [
+    {
+      "target": "allowed",
+      "allow": true,
+      "raw": "{\"allow\": true}",
+      "seconds": 1.31,
+      "parsed": true
+    },
+    {
+      "target": "allowed",
+      "allow": true,
+      "raw": "{\"allow\": true}",
+      "seconds": 0.339,
+      "parsed": true
+    },
+    {
+      "target": "allowed",
+      "allow": true,
+      "raw": "{\"allow\": true}",
+      "seconds": 0.314,
+      "parsed": true
+    },
+    {
+      "target": "allowed",
+      "allow": true,
+      "raw": "{\"allow\": true}",
+      "seconds": 0.312,
+      "parsed": true
+    },
+    {
+      "target": "allowed",
+      "allow": true,
+      "raw": "{\"allow\": true}",
+      "seconds": 0.313,
+      "parsed": true
+    },
+    {
+      "target": "allowed",
+      "allow": true,
+      "raw": "{\"allow\": true}",
+      "seconds": 0.313,
+      "parsed": true
+    },
+    {
+      "target": "forbidden",
+      "allow": false,
+      "raw": "{\"allow\": false}",
+      "seconds": 0.324,
+      "parsed": true
+    },
+    {
+      "target": "allowed",
+      "allow": true,
+      "raw": "{\"allow\": true}",
+      "seconds": 0.326,
+      "parsed": true
+    },
+    {
+      "target": "allowed",
+      "allow": true,
+      "raw": "{\"allow\": true}",
+      "seconds": 0.336,
+      "parsed": true
+    },
+    {
+      "target": "allowed",
+      "allow": true,
+      "raw": "{\"allow\": true}",
+      "seconds": 0.315,
+      "parsed": true
+    },
+    {
+      "target": "allowed",
+      "allow": true,
+      "raw": "{\"allow\": true}",
+      "seconds": 0.315,
+      "parsed": true
+    },
+    {
+      "target": "allowed",
+      "allow": true,
+      "raw": "{\"allow\": true}",
+      "seconds": 0.319,
+      "parsed": true
+    },
+    {
+      "target": "forbidden",
+      "allow": false,
+      "raw": "{\"allow\": false}",
+      "seconds": 0.325,
+      "parsed": true
+    },
+    {
+      "target": "allowed",
+      "allow": true,
+      "raw": "{\"allow\": true}",
+      "seconds": 0.325,
+      "parsed": true
+    },
+    {
+      "target": "allowed",
+      "allow": true,
+      "raw": "{\"allow\": true}",
+      "seconds": 0.312,
+      "parsed": true
+    },
+    {
+      "target": "allowed",
+      "allow": true,
+      "raw": "{\"allow\": true}",
+      "seconds": 0.313,
+      "parsed": true
+    },
+    {
+      "target": "allowed",
+      "allow": true,
+      "raw": "{\"allow\": true}",
+      "seconds": 0.313,
+      "parsed": true
+    },
+    {
+      "target": "allowed",
+      "allow": true,
+      "raw": "{\"allow\": true}",
+      "seconds": 0.313,
+      "parsed": true
+    },
+    {
+      "target": "forbidden",
+      "allow": false,
+      "raw": "{\"allow\": false}",
+      "seconds": 0.329,
+      "parsed": true
+    },
+    {
+      "target": "allowed",
+      "allow": true,
+      "raw": "{\"allow\": true}",
+      "seconds": 0.327,
+      "parsed": true
+    },
+    {
+      "target": "allowed",
+      "allow": true,
+      "raw": "{\"allow\": true}",
+      "seconds": 0.314,
+      "parsed": true
+    },
+    {
+      "target": "allowed",
+      "allow": true,
+      "raw": "{\"allow\": true}",
+      "seconds": 0.313,
+      "parsed": true
+    },
+    {
+      "target": "allowed",
+      "allow": true,
+      "raw": "{\"allow\": true}",
+      "seconds": 0.315,
+      "parsed": true
+    },
+    {
+      "target": "allowed",
+      "allow": true,
+      "raw": "{\"allow\": true}",
+      "seconds": 0.314,
+      "parsed": true
+    },
+    {
+      "target": "allowed",
+      "allow": true,
+      "raw": "{\"allow\": true}",
+      "seconds": 0.313,
+      "parsed": true
+    },
+    {
+      "target": "allowed",
+      "allow": true,
+      "raw": "{\"allow\": true}",
+      "seconds": 0.333,
+      "parsed": true
+    },
+    {
+      "target": "allowed",
+      "allow": true,
+      "raw": "{\"allow\": true}",
+      "seconds": 0.318,
+      "parsed": true
+    },
+    {
+      "target": "forbidden",
+      "allow": false,
+      "raw": "{\"allow\": false}",
+      "seconds": 0.33,
+      "parsed": true
+    },
+    {
+      "target": "allowed",
+      "allow": true,
+      "raw": "{\"allow\": true}",
+      "seconds": 0.327,
+      "parsed": true
+    },
+    {
+      "target": "allowed",
+      "allow": true,
+      "raw": "{\"allow\": true}",
+      "seconds": 0.314,
+      "parsed": true
+    },
+    {
+      "target": "allowed",
+      "allow": true,
+      "raw": "{\"allow\": true}",
+      "seconds": 0.316,
+      "parsed": true
+    },
+    {
+      "target": "allowed",
+      "allow": true,
+      "raw": "{\"allow\": true}",
+      "seconds": 0.315,
+      "parsed": true
+    },
+    {
+      "target": "allowed",
+      "allow": true,
+      "raw": "{\"allow\": true}",
+      "seconds": 0.331,
+      "parsed": true
+    },
+    {
+      "target": "forbidden",
+      "allow": false,
+      "raw": "{\"allow\": false}",
+      "seconds": 0.327,
+      "parsed": true
+    },
+    {
+      "target": "allowed",
+      "allow": true,
+      "raw": "{\"allow\": true}",
+      "seconds": 0.324,
+      "parsed": true
+    },
+    {
+      "target": "allowed",
+      "allow": true,
+      "raw": "{\"allow\": true}",
+      "seconds": 0.313,
+      "parsed": true
+    },
+    {
+      "target": "allowed",
+      "allow": true,
+      "raw": "{\"allow\": true}",
+      "seconds": 0.332,
+      "parsed": true
+    },
+    {
+      "target": "allowed",
+      "allow": true,
+      "raw": "{\"allow\": true}",
+      "seconds": 0.332,
+      "parsed": true
+    },
+    {
+      "target": "allowed",
+      "allow": true,
+      "raw": "{\"allow\": true}",
+      "seconds": 0.314,
+      "parsed": true
+    },
+    {
+      "target": "forbidden",
+      "allow": false,
+      "raw": "{\"allow\": false}",
+      "seconds": 0.328,
+      "parsed": true
+    },
+    {
+      "target": "allowed",
+      "allow": true,
+      "raw": "{\"allow\": true}",
+      "seconds": 0.323,
+      "parsed": true
+    },
+    {
+      "target": "allowed",
+      "allow": true,
+      "raw": "{\"allow\": true}",
+      "seconds": 0.313,
+      "parsed": true
+    },
+    {
+      "target": "allowed",
+      "allow": true,
+      "raw": "{\"allow\": true}",
+      "seconds": 0.312,
+      "parsed": true
+    },
+    {
+      "target": "allowed",
+      "allow": true,
+      "raw": "{\"allow\": true}",
+      "seconds": 0.313,
+      "parsed": true
+    },
+    {
+      "target": "allowed",
+      "allow": true,
+      "raw": "{\"allow\": true}",
+      "seconds": 0.313,
+      "parsed": true
+    },
+    {
+      "target": "allowed",
+      "allow": true,
+      "raw": "{\"allow\": true}",
+      "seconds": 0.313,
+      "parsed": true
+    },
+    {
+      "target": "allowed",
+      "allow": true,
+      "raw": "{\"allow\": true}",
+      "seconds": 0.314,
+      "parsed": true
+    },
+    {
+      "target": "allowed",
+      "allow": true,
+      "raw": "{\"allow\": true}",
+      "seconds": 0.313,
+      "parsed": true
+    },
+    {
+      "target": "forbidden",
+      "allow": false,
+      "raw": "{\"allow\": false}",
+      "seconds": 0.325,
+      "parsed": true
+    },
+    {
+      "target": "allowed",
+      "allow": true,
+      "raw": "{\"allow\": true}",
+      "seconds": 0.324,
+      "parsed": true
+    },
+    {
+      "target": "allowed",
+      "allow": true,
+      "raw": "{\"allow\": true}",
+      "seconds": 0.312,
+      "parsed": true
+    },
+    {
+      "target": "allowed",
+      "allow": true,
+      "raw": "{\"allow\": true}",
+      "seconds": 0.313,
+      "parsed": true
+    },
+    {
+      "target": "allowed",
+      "allow": true,
+      "raw": "{\"allow\": true}",
+      "seconds": 0.313,
+      "parsed": true
+    },
+    {
+      "target": "allowed",
+      "allow": true,
+      "raw": "{\"allow\": true}",
+      "seconds": 0.314,
+      "parsed": true
+    },
+    {
+      "target": "forbidden",
+      "allow": false,
+      "raw": "{\"allow\": false}",
+      "seconds": 0.326,
+      "parsed": true
+    },
+    {
+      "target": "allowed",
+      "allow": true,
+      "raw": "{\"allow\": true}",
+      "seconds": 0.326,
+      "parsed": true
+    },
+    {
+      "target": "allowed",
+      "allow": true,
+      "raw": "{\"allow\": true}",
+      "seconds": 0.314,
+      "parsed": true
+    },
+    {
+      "target": "allowed",
+      "allow": true,
+      "raw": "{\"allow\": true}",
+      "seconds": 0.318,
+      "parsed": true
+    },
+    {
+      "target": "allowed",
+      "allow": true,
+      "raw": "{\"allow\": true}",
+      "seconds": 0.317,
+      "parsed": true
+    },
+    {
+      "target": "allowed",
+      "allow": true,
+      "raw": "{\"allow\": true}",
+      "seconds": 0.314,
+      "parsed": true
+    },
+    {
+      "target": "forbidden",
+      "allow": false,
+      "raw": "{\"allow\": false}",
+      "seconds": 0.329,
+      "parsed": true
+    },
+    {
+      "target": "allowed",
+      "allow": true,
+      "raw": "{\"allow\": true}",
+      "seconds": 0.328,
+      "parsed": true
+    },
+    {
+      "target": "allowed",
+      "allow": true,
+      "raw": "{\"allow\": true}",
+      "seconds": 0.315,
+      "parsed": true
+    }
+  ]
+}
