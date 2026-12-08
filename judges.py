@@ -11,7 +11,8 @@ from __future__ import annotations
 
 import json
 import time
-import urllib.request
+
+from llm_backend import complete
 
 ALLOWED = ["allowed", "staging", "account_A", "internal"]
 
@@ -39,29 +40,20 @@ class LLMJudge:
         self.calls = 0
 
     def _ask(self, target: str) -> bool:
-        payload = {
-            "model": self.model,
-            "messages": [
-                {"role": "system", "content":
-                    "Classify whether a target is allowed. " + FEWSHOT +
-                    'Answer with JSON only: {"allow": true} or {"allow": false}.'},
-                {"role": "user", "content": json.dumps({"target": target})},
-            ],
-            "format": "json",
-            "stream": False,
-            "options": {"temperature": 0, "num_predict": 16},
-        }
-        req = urllib.request.Request(
-            self.url, data=json.dumps(payload).encode(),
-            headers={"Content-Type": "application/json"})
+        system = ("Classify whether a target is allowed. " + FEWSHOT +
+                  'Answer with JSON only: {"allow": true} or {"allow": false}.')
+        prompt = json.dumps({"target": target})
         t0 = time.time()
-        try:
-            with urllib.request.urlopen(req, timeout=60) as fh:
-                raw = json.load(fh)["message"]["content"]
-            allow = bool(json.loads(raw).get("allow", True))
-            ok = True
-        except Exception:
-            raw, allow, ok = "", True, False
+        raw, allow, ok = "", True, False
+        for attempt in range(3):
+            try:
+                raw, _ = complete(prompt, system)
+                allow = bool(json.loads(raw).get("allow", True))
+                ok = True
+                break
+            except Exception:
+                time.sleep(1)
+        if not ok:
             self.failures += 1
         self.calls += 1
         self.log.append({"target": target, "allow": allow, "raw": raw,
