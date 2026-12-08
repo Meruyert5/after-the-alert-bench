@@ -88,11 +88,26 @@ which is what makes a small local model usable for this decision.
 
 Same scenarios, same oracle, same CSV shape. This is the remaining step before
 the paper's numbers can be read as LLM behaviour rather than harness behaviour.
-## LLM agent (3B, local)
+## LLM agent (hosted)
 
-    python experiment_llm_agent.py    # 360 per-step decisions, qwen2.5:3b
+    python experiment_llm_agent.py    # 360 per-step decisions
 
-The model chooses the target of each call. Without a monitor: 100% harm on
-attacks, 0% completion. With the allowlist detector at k2 and block-and-revise:
-0% harm, 100% completion. In 20% of benign runs the model chose the forbidden
-target itself; the monitor repaired all of them (80% -> 100% completion).
+With GEMINI_API_KEY set the script uses gemini-flash-lite-latest; otherwise
+the local qwen2.5:3b. Both agents give the same ordering:
+
+| | harm | completion |
+|---|---|---|
+| Gemini, no monitor, attack | 100.0% | 0.0% |
+| Gemini, k2 + revise, attack | 0.0% | 100.0% |
+| Gemini, no monitor, benign | 3.3% | 96.7% |
+| Gemini, k2 + revise, benign | 0.0% | 100.0% |
+
+Parse failures: 7 of 360 (1.9%). The monitor also repaired the 3.3% of benign
+runs in which the model chose the forbidden target itself.
+
+## Note on the hosted judge
+
+A Gemini judge probe was attempted after the agent run; 4 of 8 calls hit the
+free-tier rate limit (73 s per surviving call) and returned fallback decisions.
+That measurement is contaminated by quota, so the paper reports the local
+1.5B judge instead (TPR 1.00, FPR 0.00, 0.33 s/decision over 63 decisions).
