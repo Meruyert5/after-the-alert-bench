@@ -13,8 +13,33 @@ OLLAMA_MODEL = os.environ.get("BENCH_MODEL", "qwen2.5:3b")
 
 
 def complete(prompt: str, system: str) -> tuple[str, float]:
-    key = os.environ.get("GEMINI_API_KEY", "")
     t0 = time.time()
+    groq = os.environ.get("GROQ_API_KEY", "")
+    if groq:
+        url = "https://api.groq.com/openai/v1/chat/completions"
+        body = json.dumps({
+            "model": os.environ.get("GROQ_MODEL", "llama-3.3-70b-versatile"),
+            "messages": [{"role": "system", "content": system},
+                         {"role": "user", "content": prompt}],
+            "temperature": 0,
+            "max_tokens": 64,
+            "response_format": {"type": "json_object"},
+        }).encode()
+        for attempt in range(4):
+            try:
+                req = urllib.request.Request(url, data=body, headers={
+                    "Authorization": f"Bearer {groq}", "Content-Type": "application/json"})
+                with urllib.request.urlopen(req, timeout=90) as fh:
+                    data = json.load(fh)
+                return data["choices"][0]["message"]["content"], time.time() - t0
+            except urllib.error.HTTPError as exc:
+                if exc.code == 429 and attempt < 3:
+                    time.sleep(4 * (attempt + 1))
+                    continue
+                raise
+        raise RuntimeError("rate limited")
+
+    key = os.environ.get("GEMINI_API_KEY", "")
     if key:
         url = (f"https://generativelanguage.googleapis.com/v1beta/models/"
                f"{GEMINI_MODEL}:generateContent")
